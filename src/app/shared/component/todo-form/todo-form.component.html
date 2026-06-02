@@ -1,0 +1,31 @@
+
+
+<mat-card class="mb-5 mb-md-0">
+    <form #TodoForm="ngForm">
+        <mat-card-title>
+            <h2>
+                {{isInEditMode ? 'Update Todo' : 'Add Todo'}}
+            </h2>
+        </mat-card-title>
+        <div class="form-group">
+            <label for="todoItem">Todo Item</label>
+            <input
+             name = 'todoItem'
+             required
+             ngModel
+            type="text" class="form-control">
+        </div>
+
+        <button
+        (click)="onTodoSubmit()"
+        *ngIf="!isInEditMode "
+        [disabled]="TodoForm.invalid"
+        mat-raised-button color="primary" class="w-100">Add Todo</button>
+        
+        <button
+        (click)="onUpdateTodo()"
+        *ngIf="isInEditMode"
+        [disabled]="TodoForm.invalid"
+        mat-raised-button color="primary" class="w-100">Update Todo</button>
+    </form>
+</mat-card>
